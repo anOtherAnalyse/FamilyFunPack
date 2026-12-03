@@ -6,6 +6,7 @@ import com.mojang.authlib.GameProfileRepository;
 import com.mojang.authlib.ProfileLookupCallback;
 import com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.network.NetHandlerPlayClient;
 import net.minecraft.client.network.NetworkPlayerInfo;
 import net.minecraft.network.INetHandler;
@@ -154,6 +155,10 @@ public abstract class AbstractPlayersRegister extends Module {
       }
 
       public void onProfileLookupSucceeded(GameProfile profile) {
+        Minecraft.getMinecraft().addScheduledTask(() -> this.updateList(profile));
+      }
+
+      private void updateList(GameProfile profile) {
         Configuration configuration = FamilyFunPack.getModules().getConfiguration();
 
         Action action = this.thread.action;
@@ -181,7 +186,8 @@ public abstract class AbstractPlayersRegister extends Module {
       }
 
       public void onProfileLookupFailed(GameProfile profile, Exception exception) {
-        FamilyFunPack.printMessage("Could not resolve player name \"" + this.thread.player_name + "\" (" + exception.getMessage() + ")");
+        Minecraft.getMinecraft().addScheduledTask(() -> FamilyFunPack.printMessage(
+            "Could not resolve player name \"%s\" (%s)", this.thread.player_name, exception.getMessage()));
       }
     }
   }

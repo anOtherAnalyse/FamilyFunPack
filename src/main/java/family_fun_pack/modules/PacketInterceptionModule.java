@@ -37,7 +37,6 @@ public class PacketInterceptionModule extends Module implements PacketListener {
     this.inbound_block = new HashSet<Integer>();
     this.outbound_block = new HashSet<Integer>();
     this.exceptions = new HashSet<Packet>();
-    FamilyFunPack.addModuleKey(0, this);
     this.label_id = -1;
   }
 

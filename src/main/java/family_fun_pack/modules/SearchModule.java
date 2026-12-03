@@ -152,7 +152,6 @@ public class SearchModule extends Module implements PacketListener {
     }
     this.transformMeth.setAccessible(true);
 
-    FamilyFunPack.addModuleKey(0, this);
   }
 
   /*

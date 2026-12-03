@@ -1,51 +1,47 @@
-### Modules list
+# Family Fun Pack Modules
 
-##### True Durability
-Display items real durability in on-hover tooltip. Can be used to know "unbreakable" items true durability.
+Names and categories correspond to ClickGUI. Left-clicking toggles a module, while right-clicking opens settings, keybind options, and **Information**. Command syntax can be found in [commands.md](commands.md); the examples below use the default `.` prefix.
 
-Unbreakable items are displayed in red enchant, easier to spot on other players or in chests.
+## Combat
 
-##### Advanced Search
-Block search module with advanced options. Blocks highlight + tracers.
+| Module | Function |
+| --- | --- |
+| **Bow Bomb** | Modifies the velocity and damage of horizontal bow shots. The effect depends on world or server behavior. |
+| **Pumpkin Aura** | Automates placement in pumpkin PvP mode. **Module options** provides settings such as range, damage thresholds, and rendering options. |
 
-Advanced options allow to filter by block states and specify color & tracer options for each search filter.
+## Render
 
-Example: use it to search for player heads, excluding mobs heads, or spawners for specific mob.
+| Module | Function |
+| --- | --- |
+| **True Durability** | Displays true durability in the item tooltip and highlights unbreakable items with a red glow. |
+| **Advanced Search** | Highlights matching blocks in loaded chunks. **Module options** provides color, tracer lines, block properties, and NBT filters. For example, you can select player heads while excluding mob heads. |
+| **Pig POV** | Lowers the camera to pig eye level. This setting remains active for the current session and resets upon disconnecting. |
+| **Track Teleports** | Prints the destination coordinates of entities teleporting outside the client's render distance in chat. |
 
-##### Book formatting
-Adds a new panel to the book editing gui, to be able to add colours and special formats to book content & title.
+## Packet / Exploit
 
-##### Silent Close
-Do not notify server when closing a container - can be reopened later when trying to open player inventory (or by using ```.reopen```).
+| Module | Function |
+| --- | --- |
+| **Packets Canceling** | Allows configuring separate filters for incoming and outgoing packets in **Module options**. |
+| **Portal Invulnerability** | Keeps the client in a portal-transition state. Independent movement is restricted while in this state. |
+| **Silent Close** | Hides the container screen while preserving the ability to reopen it. Use `.reopen` while the container session is still available. |
 
-##### Packets Canceling
-All in title, prevent client from sending/receiving specified network packets.
+## Misc
 
-##### Portal Invulnerability
-Be invulnerable after going through a portal, but you won't be able to move by yourself.
+| Module | Function |
+| --- | --- |
+| **Book Formatting** | Adds colors and formatting options for pages and the title on the book editing screen. |
+| **Stalker** | Displays notifications about the activity of players on your watchlist. `.stalk <player>` adds or removes an entry from the list. |
+| **Ignore Players** | Locally hides recognized messages from players on your ignore list. `.ignore <player>` adds or removes an entry from the list. Disabling the module preserves the list. |
+| **Undead** | Hides the death screen. To respawn your character, use `.respawn`. |
 
-##### Pig POV
-Pig point of view -  When using portal invulnerability you can use a pig to travel 1x1 tunnels without taking damage. Use this to lower your point of view and see where you are going.
+**Item Inspector** in this category opens a view of inventory item data.
 
-##### Trace entities teleporting
-Print new coordinates of entities teleporting out of render distance in chat.
+## Client
 
-Example: trace dogs tp.
+| Module | Function |
+| --- | --- |
+| **FFP Commands** | Recognizes commands entered with the configured prefix. In the module options, you can toggle the display of coordinates returned by commands that support this feature. |
+| **Watermark** | Displays `Keplerqq` on the HUD. Module settings allow choosing the color and screen corner. |
 
-##### Stalker
-Stalk a player: Notify in chat when a certain player connects / disconnects / changes gamemode / speaks in chat.
-
-Manage it with the ```.stalk``` command.
-
-##### Undead
-Don't display gameover GUI when dead, so you can move around. On vanilla servers you can still interact with the environment while being dead.
-
-Use ```.respawn``` to respawn.
-
-##### Bowbomb
-
-One-shot & ultra-fast arrows. Can only be shot horizontally though.
-
-##### PumpkinAura
-
-Super strong pumpkin aura for pumpkin pvp on auscpvp.org & 2b2t.org.au
+**Client Settings** contains the GUI keybind, prefix field, and watermark toggle. **Commands** displays command syntax, and **About** shows the version and authors.

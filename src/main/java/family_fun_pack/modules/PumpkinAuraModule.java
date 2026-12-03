@@ -76,7 +76,6 @@ public class PumpkinAuraModule extends Module implements PacketListener {
 
     public PumpkinAuraModule() {
         super("Pumpkin Aura", "Pumpkin PvP module for auscpvp.org/2b2t.org.au");
-        FamilyFunPack.addModuleKey(0, this);
     }
 
     @Override

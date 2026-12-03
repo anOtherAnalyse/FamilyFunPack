@@ -2,13 +2,13 @@
 {
   "modid": "family_fun_pack",
   "name": "Family Fun Pack",
-  "description": "Family Fun Pack - fun for the whole family.\n\nGo to https://github.com/anOtherAnalyse/FamilyFunPack for a list of features.",
+  "description": "Family Fun Pack - fun for the whole family.\n\nClickGUI and modifications by Keplerqq.\nSee https://github.com/anOtherAnalyse/FamilyFunPack for a list of original features.",
   "version": "${version}",
   "mcversion": "${mcversion}",
   "url": "",
   "updateUrl": "",
-  "authorList": ["Bobeezz"],
-  "credits": "The Forge and FML guys",
+  "authorList": ["Bobeezz", "Keplerqq"],
+  "credits": "ClickGUI and modifications by Keplerqq. Thanks to the Forge and FML teams.",
   "logoFile": "",
   "screenshots": [],
   "dependencies": []

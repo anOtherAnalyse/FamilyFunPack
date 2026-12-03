@@ -73,7 +73,7 @@ public class PreviewGui extends RightPanel {
       this.x = (this.width - PreviewGui.guiWidth) / 2;
       this.y = (this.height - PreviewGui.guiHeight) / 2;
     } else {
-      this.x = (this.width - MainGui.guiWidth - 12 - PreviewGui.guiWidth) / 2 + MainGui.guiWidth + 12;
+      this.x = MainGui.EDITOR_X + (MainGui.EDITOR_WIDTH - PreviewGui.guiWidth) / 2;
       this.y = (MainGui.guiHeight - PreviewGui.guiHeight) / 2 + 12;
 
       this.buttonList.add(new GenericButton(0, this.x + 3, this.y + 3, "Back") {

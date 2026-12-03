@@ -1,5 +1,6 @@
 package family_fun_pack.network;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.EnumPacketDirection;
 import net.minecraft.network.INetHandler;
 import net.minecraft.network.NettyPacketDecoder;
@@ -222,7 +223,7 @@ public class NetworkHandler {
 	public void onDisconnect(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
     this.isConnected = false;
     FamilyFunPack.getModules().onDisconnect();
-    FamilyFunPack.getMainGui().reset();
+    Minecraft.getMinecraft().addScheduledTask(FamilyFunPack.getMainGui()::reset);
     this.networkManager = null;
   }
 

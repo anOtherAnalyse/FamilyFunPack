@@ -15,6 +15,7 @@ import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 import family_fun_pack.gui.MainGui;
+import family_fun_pack.modules.WatermarkModule;
 
 /* In game overlay, just labels of current states */
 
@@ -31,6 +32,7 @@ public class OverlayGui extends Gui {
   private final ReadWriteLock labels_lock;
 
   private final int height;
+  private WatermarkModule watermark;
 
   public OverlayGui() {
     this.zLevel = 1;
@@ -40,7 +42,11 @@ public class OverlayGui extends Gui {
     this.height = this.fontRenderer.FONT_HEIGHT + 4;
   }
 
-  public void drawOverlay() {
+  public void setWatermark(WatermarkModule watermark) {
+    this.watermark = watermark;
+  }
+
+  private int drawOverlay() {
     int y = 4;
     this.labels_lock.readLock().lock();
     for(String l : this.labels.values()) {
@@ -65,11 +71,15 @@ public class OverlayGui extends Gui {
       y = y_end + 2;
     }
     this.labels_lock.readLock().unlock();
+    return y;
   }
 
   @SubscribeEvent
   public void drawOverlay(RenderGameOverlayEvent.Text event) {
-    this.drawOverlay();
+    int labelsBottom = this.drawOverlay();
+    if (this.watermark != null && !Minecraft.getMinecraft().gameSettings.hideGUI) {
+      this.watermark.render(this.fontRenderer, event.getResolution(), labelsBottom);
+    }
   }
 
   public int addLabel(String label) {

@@ -26,9 +26,24 @@ public class PigPOVModule extends Module {
 
   protected void disable() {
     Minecraft mc = Minecraft.getMinecraft();
-    mc.player.eyeHeight = mc.player.getDefaultEyeHeight();
+    if (mc.player != null) {
+      mc.player.eyeHeight = mc.player.getDefaultEyeHeight();
+    }
     mc.getRenderManager().entityRenderMap.put(EntityPig.class, new RenderPig(mc.getRenderManager()));
   }
+
+  @Override
+  public boolean canToggle() {
+    return Minecraft.getMinecraft().player != null;
+  }
+
+  @Override
+  public void onDisconnect() {
+    Minecraft.getMinecraft().addScheduledTask(() -> this.toggle(false));
+  }
+
+  @Override
+  public void save_state(Configuration configuration) {}
 
   public void save(Configuration configuration) {}
 
