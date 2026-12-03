@@ -1,3 +1,4 @@
+![ClickGUI](clickgui.jpg)
 # Family Fun Pack — ClickGUI
 
 Family Fun Pack is a client-side mod for **Minecraft 1.12.2** and **Forge 14.23.5.2847**. This update adds graphical access to modules and their configurations, along with keyboard and mouse keybinds. Commands can still be entered in chat.
