@@ -5,7 +5,7 @@ Family Fun Pack is a client-side mod for **Minecraft 1.12.2** and **Forge 14.23.
 ## Installation
 
 1. Launch Minecraft 1.12.2 with Forge 14.23.5.2847.
-2. Copy `family_fun_pack-1.1.5.jar` from [`build/libs/`](build/libs/) to the `mods` folder of your Forge instance.
+2. Copy `family_fun_pack-1.1.6.jar` from [`build/libs/`](build/libs/) to the `mods` folder of your Forge instance.
 3. Join a world and press **Right Shift (`RSHIFT`)**. This is the default keybind for fresh configurations. You can check the current keybind under **Options → Controls → Family Fun Pack → Open ClickGUI**.
 
 ## Using ClickGUI
@@ -27,7 +27,7 @@ Use **JDK 8**. In the `FamilyFunPack` directory, set `JAVA_HOME` to your JDK 8 d
 .\gradlew.bat clean build
 ```
 
-Output: `build/libs/family_fun_pack-1.1.5.jar`. This file was tested on Forge 14.23.5.2847 in a single-player world. Keybinds, settings synchronization, prefix changes, and configuration persistence after restart have been verified.
+Output: `build/libs/family_fun_pack-1.1.6.jar`. This file was tested on Forge 14.23.5.2847 in a single-player world. Keybinds, settings synchronization, prefix changes, and configuration persistence after restart have been verified.
 
 ## Credits
 
