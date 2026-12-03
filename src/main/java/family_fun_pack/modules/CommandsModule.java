@@ -3,7 +3,6 @@ package family_fun_pack.modules;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.client.event.ClientChatEvent;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.fml.relauncher.Side;
@@ -17,9 +16,7 @@ import family_fun_pack.commands.Commands;
 @SideOnly(Side.CLIENT)
 public class CommandsModule extends Module {
 
-  public static String ESCAPE_CHARACTER = ".";
-
-  private static Commands commands;
+  private final Commands commands;
 
   public CommandsModule() {
     super("FFP Commands", "Enable Family Fun Pack commands");
@@ -48,20 +45,11 @@ public class CommandsModule extends Module {
     return false;
   }
 
-  public void save(Configuration configuration) {
-    configuration.get(this.name, "escape", ".").set(CommandsModule.ESCAPE_CHARACTER);
-    super.save(configuration);
-  }
-
-  public void load(Configuration configuration) {
-    CommandsModule.ESCAPE_CHARACTER = configuration.get(this.name, "escape", ".").getString().substring(0, 1);
-    super.load(configuration);
-  }
-
   @SubscribeEvent
   public void onChat(ClientChatEvent event) {
     String message = event.getMessage();
-    if(message.startsWith(CommandsModule.ESCAPE_CHARACTER) && this.handleCommand(message.substring(1))) {
+    String prefix = FamilyFunPack.getClientConfig().getPrefix();
+    if(message.startsWith(prefix) && this.handleCommand(message.substring(prefix.length()))) {
       event.setCanceled(true);
       Minecraft.getMinecraft().ingameGUI.getChatGUI().addToSentMessages(message);
     }
@@ -88,7 +76,7 @@ public class CommandsModule extends Module {
     return true;
   }
 
-  public static Commands getCommands() {
-    return commands;
+  public Commands getCommands() {
+    return this.commands;
   }
 }

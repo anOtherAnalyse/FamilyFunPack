@@ -82,6 +82,10 @@ public abstract class Module implements OnOffAction, MainGuiComponent {
     return this.enabled;
   }
 
+  public boolean canToggle() {
+    return true;
+  }
+
   public String getLabel() {
     return this.name;
   }

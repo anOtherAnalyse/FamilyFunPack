@@ -31,7 +31,7 @@ public abstract class Command {
 
   // should some commands leak your coords
   protected boolean showDebugInfo() {
-    return FamilyFunPack.getModules().getConfiguration().get("commands", "showDebugInfo", true).getBoolean();
+    return FamilyFunPack.getClientConfig().showCommandCoordinates();
   }
 
   // Execute a command

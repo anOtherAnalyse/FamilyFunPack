@@ -1,6 +1,16 @@
-### Commands list
+# Family Fun Pack commands
 
-Use these commands in chat, command prefix is ```.```
+Use these commands in chat while **FFP Commands** is enabled. The examples on this page use the default prefix, `.`. To change it, use **Client → Client Settings** in ClickGUI or **Mods → Family Fun Pack → Config**.
+
+**Client → Commands** and `.help` both show the registered commands with your current prefix. For example, with prefix `==`, use `==help`. Related commands also appear in each module's **Information** screen when applicable. See the [README](README.md) for GUI controls and [modules.md](modules.md) for module descriptions.
+
+##### List local commands
+`.help`  
+Shows command syntax for Family Fun Pack. `.commands` is a separate command for querying the server.
+
+##### Reopen a container
+`.reopen`  
+Reopens the last container kept available by [Silent Close](modules.md#packet--exploit), while its session is still available.
 
 ##### Manage stalked players
 ```.stalk <player_name>```  
@@ -11,7 +21,7 @@ Toggle stalking on a player.
 Client-side version of /ignore.
 
 ##### Horizontal / Vertical client-side teleport
-```.hclip <blocks_amount>```  
+```.hclip <horizontal> [vertical]```  
 ```.vclip <blocks_amount>```
 
 ##### Use entity / block
@@ -165,3 +175,11 @@ All scan usage:
 ```.scan <radius_x> <radius_z> [track]``` - rectangle scan around current position, (radius_x, radius_z) in blocks  
 ```.scan <center_x> <center_z> <radius> [track]``` - square scan around given center  
 ```.scan <center_x> <center_z> <radius_x> <radius_z> [track]``` - rectangle around with given center  
+
+##### Other registered commands
+
+- `.steal <slot>` or `.steal <start_slot> <stop_slot>`
+- `.kdupe <slot_id> [op]`
+- `.remote [peek | center | relY]`
+- `.download start <capture_name>` or `.download stop`
+- `.rdupe [reset]`

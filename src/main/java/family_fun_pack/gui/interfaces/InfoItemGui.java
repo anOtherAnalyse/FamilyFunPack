@@ -32,7 +32,6 @@ import family_fun_pack.nbt.SpecialTagCompound;
 @SideOnly(Side.CLIENT)
 public class InfoItemGui extends RightPanel {
 
-  private static final int guiMaxWidth = 480;
   private static final int guiHeight = 136;
 
   private final int maxLines;
@@ -60,8 +59,7 @@ public class InfoItemGui extends RightPanel {
 
     this.x = MainGui.guiWidth + 16;
     this.y = (MainGui.guiHeight - InfoItemGui.guiHeight) / 2 + 12;
-    this.x_end = this.width - 12;
-    if(this.x_end - this.x > InfoItemGui.guiMaxWidth) this.x_end = this.x + InfoItemGui.guiMaxWidth;
+    this.x_end = this.x + MainGui.EDITOR_WIDTH;
     this.y_end = this.y + InfoItemGui.guiHeight;
     this.scroll = new ScrollBar(0, this.x_end - 8, this.y + 20, 0, this.y_end - 2);
     this.previewOpen = null;
